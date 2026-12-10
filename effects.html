@@ -1,0 +1,95 @@
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function() {
+    const doc = window.parent.document;
+    if (doc.getElementById('heroCanvas')) return;
+
+    const canvas = doc.createElement('canvas');
+    canvas.id = 'heroCanvas';
+    canvas.style.cssText = 'position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:0;pointer-events:none;opacity:0.65;';
+    doc.body.prepend(canvas);
+
+    function initThree() {
+        const THREE = window.THREE || window.parent.THREE;
+        if (!THREE) { setTimeout(initThree, 100); return; }
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.parent.innerWidth / window.parent.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+        renderer.setSize(window.parent.innerWidth, window.parent.innerHeight);
+        renderer.setPixelRatio(Math.min(window.parent.devicePixelRatio, 2));
+
+        // 3D Particle Field
+        const count = 450;
+        const geo = new THREE.BufferGeometry();
+        const pos = new Float32Array(count * 3);
+        for (let i = 0; i < count * 3; i++) pos[i] = (Math.random() - 0.5) * 18;
+        geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+        const mat = new THREE.PointsMaterial({ size: 0.045, color: 0xa29bfe, transparent: true, opacity: 0.8 });
+        const particles = new THREE.Points(geo, mat);
+        scene.add(particles);
+
+        // Rotating 3D Wireframe TorusKnot (Gym Vault style)
+        const knotGeo = new THREE.TorusKnotGeometry(2.2, 0.55, 90, 14);
+        const knotMat = new THREE.MeshBasicMaterial({ color: 0x6c5ce7, wireframe: true, transparent: true, opacity: 0.16 });
+        const knot = new THREE.Mesh(knotGeo, knotMat);
+        scene.add(knot);
+
+        // Second 3D Wireframe Icosahedron in Mint Green
+        const icoGeo = new THREE.IcosahedronGeometry(1.6, 1);
+        const icoMat = new THREE.MeshBasicMaterial({ color: 0x55efc4, wireframe: true, transparent: true, opacity: 0.16 });
+        const ico = new THREE.Mesh(icoGeo, icoMat);
+        ico.position.set(4.8, 1.8, -1.0);
+        scene.add(ico);
+
+        camera.position.z = 6;
+
+        function animate() {
+            requestAnimationFrame(animate);
+            particles.rotation.y += 0.0008;
+            particles.rotation.x += 0.0003;
+            knot.rotation.x += 0.002;
+            knot.rotation.y += 0.003;
+            ico.rotation.x -= 0.0025;
+            ico.rotation.y -= 0.002;
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.parent.addEventListener('resize', () => {
+            camera.aspect = window.parent.innerWidth / window.parent.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.parent.innerWidth, window.parent.innerHeight);
+        });
+    }
+    initThree();
+
+    if (!window.parent.__sparkleBound) {
+        window.parent.__sparkleBound = true;
+        const colors = ['#a29bfe', '#6c5ce7', '#55efc4', '#ffeaa7'];
+        let last = 0;
+        doc.addEventListener('mousemove', (e) => {
+            const now = Date.now();
+            if (now - last < 25) return;
+            last = now;
+            const s = doc.createElement('div');
+            const size = Math.random() * 6 + 4;
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            s.className = 'cursor-sparkle';
+            s.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;width:${size}px;height:${size}px;background:${color};box-shadow:0 0 10px ${color};`;
+            doc.body.appendChild(s);
+            setTimeout(() => s.remove(), 600);
+        });
+    }
+})();
+</script>
+<script>
+(function() {
+    const doc = window.parent.document;
+    let link = doc.querySelector("link[rel*='icon']") || doc.createElement('link');
+    link.type = 'image/svg+xml';
+    link.rel = 'shortcut icon';
+    link.href = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🏋️</text></svg>';
+    doc.head.appendChild(link);
+})();
+</script>

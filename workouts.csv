@@ -1,0 +1,15 @@
+ID,Date,Exercise,Category,Duration,Calories,Steps,Session ID,Workout Name,Sets,Reps
+1,2026-12-04,Bench Press,Chest,40,280,1200,sess_01,Push Day,4,10
+2,2026-12-04,Incline Dumbbell Press,Chest,30,210,900,sess_01,Push Day,3,12
+3,2026-12-05,Pull Ups,Back,35,240,1100,sess_02,Pull Day,4,8
+4,2026-12-05,Barbell Row,Back,35,260,1000,sess_02,Pull Day,4,10
+5,2026-12-06,Morning Run,Running,45,420,6200,sess_03,Cardio Blast,1,1
+6,2026-12-07,Barbell Squat,Legs,45,360,1800,sess_04,Leg Day,4,8
+7,2026-12-07,Leg Press,Legs,30,250,950,sess_04,Leg Day,3,12
+8,2026-12-08,Shoulder Press,Shoulders,35,220,1100,sess_05,Upper Body,4,10
+9,2026-12-08,Bicep Curls,Arms,25,160,800,sess_05,Upper Body,3,12
+10,2026-12-08,Plank Hold,Abs,15,95,300,sess_05,Upper Body,3,60
+11,2026-12-09,Evening Cycling,Cycling,50,440,4500,sess_06,Endurance Ride,1,1
+12,2026-12-09,Sun Salutation,Yoga,30,120,600,sess_06,Endurance Ride,1,1
+13,2026-12-10,Deadlift,Back,40,350,1500,sess_07,Full Body Power,4,6
+14,2026-12-10,Brisk Walk,Walking,35,190,4800,sess_07,Full Body Power,1,1

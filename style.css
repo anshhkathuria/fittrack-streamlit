@@ -1,0 +1,139 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Outfit:wght@600;700;800&display=swap");
+html,body,[class*="css"]{font-family:"Inter",sans-serif!important}
+body{background:#05070a!important}
+.stApp{background:transparent!important;background-image:radial-gradient(at 0% 0%,rgba(108,92,231,0.16) 0,transparent 50%),radial-gradient(at 50% 0%,rgba(0,184,148,0.10) 0,transparent 50%)!important;color:#f5f6fa}
+h1,h2,h3,h4,h5,h6{color:#f5f6fa!important}
+[data-testid="stHeader"]{height:0;background:transparent}
+[data-testid="stMainBlockContainer"]{padding-top:0!important;padding-bottom:1rem;position:relative;z-index:1}
+section.main>div.block-container{padding-top:0!important;margin-top:0!important}
+
+/* Interactive hover effects */
+div.stButton>button{transition:transform 0.2s ease, box-shadow 0.2s ease!important}
+div.stButton>button:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(36,80,189,0.2)}
+[data-testid="stMetric"]{transition:transform 0.2s ease}
+[data-testid="stMetric"]:hover{transform:translateY(-3px)}
+
+/* Moving gym background */
+@keyframes floatGym{
+    0%{transform:translateY(0px) rotate(0deg)}
+    50%{transform:translateY(-26px) rotate(10deg)}
+    100%{transform:translateY(0px) rotate(0deg)}
+}
+@keyframes moveOrb{
+    0%{transform:translate(0px,0px) scale(1)}
+    50%{transform:translate(45px,-35px) scale(1.15)}
+    100%{transform:translate(0px,0px) scale(1)}
+}
+.gym-bg{
+    position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;
+}
+.gym-orb{
+    position:absolute;border-radius:50%;filter:blur(80px);opacity:0.25;
+    animation:moveOrb 12s ease-in-out infinite;
+}
+.gym-icon{
+    position:absolute;font-size:48px;opacity:0.14;
+    animation:floatGym 6s ease-in-out infinite;
+}
+
+[data-testid="stSidebar"]{
+    background:rgba(18,22,33,0.78)!important;border-right:1px solid rgba(255,255,255,0.08);
+    min-width:255px!important
+}
+[data-testid="stSidebar"] [data-testid="stSidebarHeader"]{display:none}
+[data-testid="stSidebar"] [data-testid="stSidebarContent"]{padding-top:0!important}
+[data-testid="stSidebar"] .block-container{padding-top:0!important;margin-top:0!important}
+
+.brand{color:#a29bfe!important;font-size:28px;font-weight:800;margin-bottom:5px}
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p{
+    color:#95a5a6!important;opacity:1!important;font-weight:600
+}
+
+/* Unified navigation */
+[data-testid="stSidebar"] .stButton{width:100%;margin-bottom:3px}
+[data-testid="stSidebar"] .stButton>button{
+    width:100%;height:48px;display:flex;justify-content:flex-start;
+    align-items:center;text-align:left;padding:10px 14px;gap:12px;
+    background:transparent!important;color:#f5f6fa!important;
+    border:1px solid transparent!important;border-radius:10px;
+    font-size:15px;font-weight:600;box-shadow:none!important
+}
+[data-testid="stSidebar"] .stButton>button>div{
+    width:100%;display:flex;justify-content:flex-start;align-items:center;gap:12px
+}
+[data-testid="stSidebar"] .stButton>button svg{
+    width:20px;height:20px;min-width:20px;color:#f5f6fa!important;margin:0
+}
+[data-testid="stSidebar"] .stButton>button p{
+    flex:1;text-align:left;margin:0;color:inherit!important
+}
+[data-testid="stSidebar"] .stButton>button:hover,
+[data-testid="stSidebar"] .stButton>button[kind="primary"]{
+    background:rgba(108,92,231,0.18)!important;color:#a29bfe!important;
+    border:1px solid rgba(255,255,255,0.08)!important
+}
+[data-testid="stSidebar"] .stButton>button:hover svg,
+[data-testid="stSidebar"] .stButton>button[kind="primary"] svg{
+    color:#a29bfe!important
+}
+
+/* Text and inputs */
+label,[data-testid="stWidgetLabel"],
+[data-testid="stWidgetLabel"] p,
+[data-testid="stWidgetLabel"] label,
+[data-testid="stForm"] label{
+    color:#f5f6fa!important;opacity:1!important;font-weight:600!important
+}
+.stTextInput input,.stTextArea textarea,.stNumberInput input,.stDateInput input{
+    background:rgba(18,22,33,0.78)!important;color:#f5f6fa!important;
+    -webkit-text-fill-color:#f5f6fa!important;
+    border:1px solid rgba(255,255,255,0.08)!important;border-radius:8px
+}
+.stTextInput input::placeholder,.stTextArea textarea::placeholder{
+    color:#68758A!important;-webkit-text-fill-color:#68758A!important;opacity:1
+}
+[data-baseweb="select"]>div{background:rgba(18,22,33,0.78)!important;color:#f5f6fa!important;border-color:#D3E1FF!important}
+[data-baseweb="select"] span,[data-baseweb="select"] input{
+    color:#f5f6fa!important;-webkit-text-fill-color:#f5f6fa!important
+}
+[data-baseweb="popover"],[data-baseweb="menu"]{background:rgba(18,22,33,0.78)!important}
+[data-baseweb="menu"] li{color:#f5f6fa!important}
+
+.stButton>button,.stDownloadButton>button,.stFormSubmitButton>button{
+    background:rgba(18,22,33,0.78)!important;color:#a29bfe!important;
+    border:1px solid rgba(255,255,255,0.08)!important;border-radius:10px;
+    font-weight:600;box-shadow:none!important
+}
+.stButton>button:hover,.stDownloadButton>button:hover,
+.stFormSubmitButton>button:hover{background:rgba(108,92,231,0.18)!important;color:#a29bfe!important}
+.stButton>button[kind="primary"],.stFormSubmitButton>button[kind="primary"]{
+    background:#6c5ce7!important;color:white!important;border-color:#a29bfe!important
+}
+
+[data-testid="stMetric"]{background:rgba(18,22,33,0.78);padding:16px;border:1px solid rgba(255,255,255,0.08);border-radius:14px}
+[data-testid="stMetricLabel"],[data-testid="stMetricLabel"] p{color:#95a5a6!important;opacity:1!important}
+[data-testid="stMetricValue"],[data-testid="stMetricValue"] div{color:#f5f6fa!important}
+[data-testid="stForm"]{background:rgba(18,22,33,0.78);padding:18px;border:1px solid rgba(255,255,255,0.08);border-radius:14px}
+.stProgress>div>div>div>div{background:#a29bfe!important}
+[data-testid="stCaptionContainer"] p{color:#95a5a6!important;opacity:1!important}
+.page-description{color:#95a5a6!important;font-size:16px;font-weight:500;margin-top:-8px;margin-bottom:25px}
+hr{border-color:#E1E8F2!important}
+
+.welcome{
+    background:rgba(18,22,33,0.45);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,0.08);
+    padding:28px;border-radius:16px;margin-bottom:25px;color:white!important
+}
+.welcome h2,.welcome p,.welcome *{
+    color:white!important;-webkit-text-fill-color:white!important
+}
+@keyframes sparkleFade{
+    0%{transform:translate(-50%,-50%) scale(1);opacity:0.95}
+    100%{transform:translate(-50%,-90%) scale(0);opacity:0}
+}
+.cursor-sparkle{
+    position:fixed;pointer-events:none;z-index:9999;
+    border-radius:50%;animation:sparkleFade 0.6s ease-out forwards;
+}
