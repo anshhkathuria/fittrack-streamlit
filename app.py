@@ -102,21 +102,8 @@ today_duration = int(today_data["Duration"].fillna(0).sum())
 
 # ================= NAVIGATION =================
 
-if "page" not in st.session_state:
-    st.session_state.page = "Dashboard"
-
-def change_page(name):
-    st.session_state.page = name
-
 st.markdown('<div class="brand"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:middle;margin-right:8px;"><path d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22l1.43-1.43L16.29 22l2.14-2.14 1.43 1.43 1.43-1.43-1.43-1.43L22 16.29z"/></svg>FitTrack</div>', unsafe_allow_html=True)
-nav_cols = st.columns(len(PAGES))
-for col, item in zip(nav_cols, PAGES):
-    col.button(
-        item, key="nav_" + item, width="stretch",
-        type="primary" if st.session_state.page == item else "secondary",
-        on_click=change_page, args=(item,)
-    )
-page = st.session_state.page
+page = st.radio("Menu", PAGES, horizontal=True, label_visibility="collapsed")
 if page == "Dashboard":
     st.title("Welcome Back, Athlete")
     st.caption("Track your workouts, nutrition, and progress.")
@@ -130,22 +117,17 @@ st.divider()
 if page == "Dashboard":
     st.subheader("Overall Statistics")
     session_count = workouts["Session ID"].nunique() if not workouts.empty else 0
-    cols = st.columns(4)
-    totals = [
-        ("Total Workouts", session_count),
-        ("Calories Burned", int(workouts["Calories"].fillna(0).sum())),
-        ("Total Steps", int(workouts["Steps"].fillna(0).sum())),
-        ("Workout Minutes", int(workouts["Duration"].fillna(0).sum()))
-    ]
-    for col, (label, value) in zip(cols, totals):
-        col.metric(label, value)
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric("Total Workouts", session_count)
+    c2.metric("Calories Burned", int(workouts["Calories"].fillna(0).sum()))
+    c3.metric("Total Steps", int(workouts["Steps"].fillna(0).sum()))
+    c4.metric("Workout Minutes", int(workouts["Duration"].fillna(0).sum()))
 
     st.subheader("Today's Activity")
-    for col, label, value in zip(
-        st.columns(3), ["Calories", "Steps", "Duration"],
-        [today_calories, today_steps, f"{today_duration} min"]
-    ):
-        col.metric(label, value)
+    t1, t2, t3 = st.columns(3)
+    t1.metric("Calories", today_calories)
+    t2.metric("Steps", today_steps)
+    t3.metric("Duration", f"{today_duration} min")
 
     st.subheader("Daily Goal Progress")
     for col, label, current, target, unit in zip(
